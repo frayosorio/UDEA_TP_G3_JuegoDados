@@ -8,6 +8,7 @@ import javax.swing.JLabel;
 
 public class FrmJuego extends JFrame {
 
+    // metodo constructor
     public FrmJuego() {
         setSize(500, 300);
         setTitle("Juguemos a los dados");
@@ -19,11 +20,11 @@ public class FrmJuego extends JFrame {
         ImageIcon imgDado = new ImageIcon(getClass().getResource(rutaImagen));
 
         // mostrar la imagen
-        JLabel lblDado1 = new JLabel(imgDado);
+        lblDado1 = new JLabel(imgDado);
         lblDado1.setBounds(10, 10, imgDado.getIconWidth(), imgDado.getIconHeight());
         add(lblDado1);
 
-        JLabel lblDado2 = new JLabel(imgDado);
+        lblDado2 = new JLabel(imgDado);
         lblDado2.setBounds(20 + imgDado.getIconWidth(), 10, imgDado.getIconWidth(), imgDado.getIconHeight());
         add(lblDado2);
 
@@ -37,7 +38,7 @@ public class FrmJuego extends JFrame {
         lblTituloCenas.setHorizontalAlignment(JLabel.CENTER);
         add(lblTituloCenas);
 
-        JLabel lblLanzamientos = new JLabel("0");
+        lblLanzamientos = new JLabel("0");
         lblLanzamientos.setBounds(30 + 2 * imgDado.getIconWidth(), 45, 100, 100);
         lblLanzamientos.setFont(new Font("Impact", Font.BOLD, 72));
         lblLanzamientos.setHorizontalAlignment(JLabel.RIGHT);
@@ -46,7 +47,7 @@ public class FrmJuego extends JFrame {
         lblLanzamientos.setOpaque(true);
         add(lblLanzamientos);
 
-        JLabel lblCenas = new JLabel("0");
+        lblCenas = new JLabel("0");
         lblCenas.setBounds(140 + 2 * imgDado.getIconWidth(), 45, 100, 100);
         lblCenas.setFont(new Font("Impact", Font.BOLD, 72));
         lblCenas.setHorizontalAlignment(JLabel.RIGHT);
@@ -74,12 +75,38 @@ public class FrmJuego extends JFrame {
 
     }
 
-    private void iniciarLanzamientos() {
+    // variables de clase (globales)
+    private int lanzamientos = 0;
+    private int cenas = 0;
+    JLabel lblLanzamientos, lblCenas, lblDado1, lblDado2;
+    Dado dado1 = new Dado();
+    Dado dado2 = new Dado();
 
+    private void iniciarLanzamientos() {
+        lanzamientos = 0;
+        cenas = 0;
+        lblLanzamientos.setText("0");
+        lblCenas.setText("0");
     }
 
     private void realizarLanzamiento() {
+        // lanzar los dados
+        dado1.lanzar();
+        dado2.lanzar();
 
+        // mostrar los dados
+        dado1.mostrar(lblDado1);
+        dado2.mostrar(lblDado2);
+
+        // contar los lanzamientos
+        lanzamientos++;
+        lblLanzamientos.setText(String.valueOf(lanzamientos));
+
+        // contar las cenas
+        if (dado1.getNumero() + dado2.getNumero() >= 11) {
+            cenas++;
+            lblCenas.setText(String.valueOf(cenas));
+        }
     }
 
 }
